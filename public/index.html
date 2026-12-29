@@ -129,7 +129,7 @@
     hero.insertAdjacentHTML("beforebegin", '<div class="xmas-banner">🎄 Merry Christmas and a Happy New Year from all of us! 🎁</div>');
     const ornaments = document.createElement("div");
     ornaments.className = "ornaments";
-    [600, 1000, 455, 8, 365, 610, 500].forEach((length, i) => {
+    [6, 10, 5, 8, 6, 10, 5].forEach((length, i) => {
       ornaments.innerHTML += `<i style="left:${6 + i * 14.5}%;height:${length}px;animation-delay:-${i * .7}s"></i>`;
     });
     hero.appendChild(ornaments);
