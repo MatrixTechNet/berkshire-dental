@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book an appointment | Berkershire Dental Clinic</title>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Figtree, Arial, sans-serif; color: #12343b; background: #e6f4f1; line-height: 1.6; }
+    .page { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+    .side { display: flex; flex-direction: column; justify-content: flex-end; padding: 8%; color: #fff; background: linear-gradient(rgba(8,38,43,.35), rgba(8,38,43,.85)), url("images/photo2.jpg") center / cover, #12343b; }
+    .side h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.15; }
+    .side p { margin-top: 1rem; font-size: 1.1rem; }
+    main { align-self: center; justify-self: center; width: 100%; max-width: 500px; padding: 2.5rem 1.5rem; }
+    h1 { font-size: 2rem; margin: 1.2rem 0 .5rem; }
+    a { color: #0f7c78; font-weight: 600; text-decoration: none; }
+    label { display: block; font-weight: 600; margin-top: 1rem; }
+    input, textarea, select { width: 100%; font: inherit; color: inherit; background: #fff; padding: .75rem .9rem; margin-top: .3rem; border: 1px solid #c5dcd8; border-radius: 6px; }
+    input:focus, textarea:focus, select:focus { outline: 2px solid #0f7c78; border-color: transparent; }
+    button { width: 100%; margin-top: 1.5rem; padding: .95rem; border: 0; border-radius: 6px; background: #12343b; color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .2s; }
+    button:hover { background: #0f7c78; }
+    button:disabled { opacity: .6; }
+    small { display: block; margin-top: .8rem; }
+    #message { margin-top: 1rem; font-weight: 600; }
+    @media (max-width: 800px) {
+      .page { grid-template-columns: 1fr; }
+      .side { min-height: 260px; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <aside class="side">
+    <h2>Berkershire Dental Clinic</h2>
+    <p>Healthy teeth, confident smiles. Gentle care for the whole family.</p>
+  </aside>
+  <main>
+    <a href="index.html">← Back to home</a>
+    <h1>Book an appointment</h1>
+
+    <form id="bookingForm">
+      <label for="name">Your name</label>
+      <input id="name" required maxlength="80" autocomplete="name">
+
+      <label for="phone">Phone number</label>
+      <input id="phone" type="tel" required minlength="9" maxlength="20" autocomplete="tel" placeholder="07XX XXX XXX">
+
+      <label for="service">Service</label>
+      <select id="service" required>
+        <option value="">Choose a service</option>
+        <option>Check-up and cleaning</option>
+        <option>Fillings and crowns</option>
+        <option>Root canal treatment</option>
+        <option>Teeth whitening</option>
+        <option>Braces and aligners</option>
+        <option>Children's dentistry</option>
+        <option>Not sure</option>
+      </select>
+
+      <label for="time">Preferred date and time</label>
+      <input id="time" type="datetime-local" required>
+
+      <label for="issue">What is the issue?</label>
+      <textarea id="issue" rows="4" required maxlength="500"></textarea>
+
+      <button type="submit" id="send">Send request</button>
+      <small>We use these details only to arrange your appointment.</small>
+    </form>
+
+    <p id="message" role="status"></p>
+  </main>
+</div>
+
+  <script>
+    const form = document.getElementById("bookingForm");
+    const message = document.getElementById("message");
+    const send = document.getElementById("send");
+    const value = id => document.getElementById(id).value.trim();
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const time = new Date(value("time"));
+      if (time < new Date()) {
+        message.textContent = "Please choose a time in the future.";
+        return;
+      }
+      send.disabled = true;
+      message.textContent = "Sending...";
+      try {
+        const response = await fetch("/api/book", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            patient_name: value("name"),
+            phone_number: value("phone"),
+            service: value("service"),
+            preferred_date: time.toISOString(),
+            notes: value("issue")
+          })
+        });
+        const result = await response.json();
+        if (!result.success) throw new Error(result.message);
+        form.reset();
+        message.textContent = "Request received. We will call you to confirm.";
+      } catch (err) {
+        console.error(err);
+        message.textContent = "Sorry, that did not send. Please call us instead.";
+      }
+      send.disabled = false;
+    });
+  </script>
+</body>
+</html>
