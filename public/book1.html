@@ -101,6 +101,15 @@
         });
         const result = await response.json();
         if (!result.success) throw new Error(result.message);
+
+        const clinicNumber = "2547XXXXXXXX"; // clinic's WhatsApp number, no + or spaces
+const text = `New appointment request
+Name: ${value("name")}
+Phone: ${value("phone")}
+Service: ${value("service")}
+Time: ${time.toLocaleString()}
+Issue: ${value("issue")}`;
+window.location.href = `https://wa.me/${clinicNumber}?text=${encodeURIComponent(text)}`;
         form.reset();
         message.textContent = "Request received. We will call you to confirm.";
       } catch (err) {

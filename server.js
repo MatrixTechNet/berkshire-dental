@@ -20,6 +20,8 @@ app.post('/api/book', async (req, res) => {
     .insert([{ patient_name, phone_number, service, preferred_date, notes }]);
 
   if (error) {
+    console.log(error);
+
     return res.status(400).json({ success: false, message: error.message });
   }
 
