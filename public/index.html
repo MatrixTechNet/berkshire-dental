@@ -3,13 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Berkershire Dental Clinic</title>
+<title>Berkshire Dental Clinic</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root { --ink:#12343b; --teal:#0f7c78; --mint:#e6f4f1; --white:#fff; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { font-family:Figtree, Arial, sans-serif; color:var(--ink); background:var(--white); line-height:1.6; }
+
+  /* Top menu and progress bar */
+  .progress { position:fixed; top:0; left:0; height:4px; width:100%; z-index:20; background:#d9b56d; transform-origin:left; transform:scaleX(0); }
+  .nav { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem; padding:.8rem 6%; background:var(--ink); }
+  .nav a { color:#fff; text-decoration:none; font-weight:600; margin-right:1.2rem; }
+  .nav div a:hover { color:#d9b56d; }
+  .hero, section, footer { scroll-margin-top:60px; }
 
   /* Slideshow */
   .hero { position:relative; height:100vh; height:100svh; min-height:480px; overflow:hidden; background:var(--ink); }
@@ -21,25 +28,67 @@
   .hero-text p { font-size:1.2rem; margin:1rem 0 2rem; }
   .button { align-self:flex-start; background:var(--white); color:var(--ink); padding:.9rem 1.6rem; border-radius:6px; font-weight:600; text-decoration:none; }
 
-  /* Video */
-  .video-section { background:var(--mint); padding:3rem 1.5rem; text-align:center; }
+  /* Welcome and video */
+  .video-section { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2rem; padding:3rem 8%; background:var(--mint); }
   .video-section h2 { font-size:2rem; margin-bottom:1.5rem; }
-  video { width:100%; max-width:440px; pointer-events:none; aspect-ratio:16/9; object-fit:cover; border-radius:12px; background:var(--ink); }
-
-  .video-section { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2rem; text-align:left; padding:3rem 8%; }
   .about { flex:1 1 300px; max-width:520px; }
-  video { flex:0 1 440px; margin-left:auto; min-width:0; }
+  video { flex:0 1 440px; width:100%; max-width:440px; min-width:0; margin-left:auto; aspect-ratio:16/9; object-fit:cover; border-radius:12px; background:var(--ink); pointer-events:none; }
+
+  /* Sections */
   .info { padding:3.5rem 8%; }
   .info > p { max-width:640px; }
   .info ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1.5rem; margin-top:1.5rem; }
-  .info li { border-top:2px solid var(--teal); padding-top:.75rem; }
+  .info li { border-top:2px solid var(--teal); padding-top:.75rem; transition:transform .25s; }
+  .info li:hover { transform:translateY(-6px); }
+  .tint { background:var(--mint); }
+  details { max-width:720px; margin-top:1rem; border-bottom:1px solid #c5dcd8; padding-bottom:.8rem; }
+  summary { cursor:pointer; font-weight:600; }
+  .steps { list-style:none; counter-reset:s; max-width:720px; margin-top:1.5rem; }
+  .steps li { counter-increment:s; position:relative; padding:0 0 2rem 4rem; }
+  .steps li::before { content:counter(s); position:absolute; left:0; top:0; width:2.6rem; height:2.6rem; border-radius:50%; display:grid; place-items:center; background:var(--teal); color:#fff; font-weight:700; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; margin-top:1.5rem; }
+  .gallery img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px; }
+  .gallery img.show:hover { transform:scale(1.04); }
+  .cta { text-align:center; padding:5rem 1.5rem; background:linear-gradient(135deg, var(--teal), var(--ink)); color:#fff; }
+  .cta .button { display:inline-block; margin-top:1.5rem; }
   footer { background:var(--ink); color:var(--white); text-align:center; padding:2.5rem 1.5rem; }
-  @media (prefers-reduced-motion:reduce) { .slide { transition:none; } html { scroll-behavior:auto; } }
+
+  /* Scroll animations */
+  .reveal { opacity:0; transform:translateY(40px); transition:opacity .8s, transform .8s; }
+  .reveal.show { opacity:1; transform:none; }
+  .steps .reveal { transform:translateX(-60px); }
+  .gallery .reveal { transform:scale(.85); }
+  .steps .reveal.show, .gallery .reveal.show { transform:none; }
+  .info li.reveal, .gallery img.reveal { transition:opacity .8s, transform .8s; }
+
+  /* Christmas decorations */
+  .xmas-banner { background:#9b1c24; color:#fff; text-align:center; font-weight:700; padding:.6rem 1rem; }
+  .ornaments { position:absolute; top:0; left:0; right:0; z-index:2; pointer-events:none; }
+  .ornaments i { position:absolute; top:0; width:1px; background:#d9b56d; transform-origin:top; animation:sway 4s ease-in-out infinite alternate; }
+  .ornaments i::after { content:""; position:absolute; top:100%; left:-11px; width:23px; height:23px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff6d8, #d9b56d 45%, #8a6a2c); box-shadow:0 4px 14px rgba(0,0,0,.35); }
+  .flake { position:fixed; top:-20px; z-index:5; color:#fff; text-shadow:0 0 4px #5b8fa8; pointer-events:none; animation:fall linear infinite; }
+  @keyframes sway { from { transform:rotate(-3deg); } to { transform:rotate(3deg); } }
+  @keyframes fall { to { transform:translateY(105vh) rotate(360deg); } }
+
+  /* Less motion for visitors who prefer it */
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    .slide { transition:none; }
+    .reveal { opacity:1; transform:none; transition:none; }
+    .ornaments i { animation:none; }
+    .flake { display:none; }
+  }
 </style>
 </head>
 <body>
+<div class="progress"></div>
 
-<header class="hero">
+<nav class="nav">
+  <a class="brand" href="#home">Berkshire Dental</a>
+  <div><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="hero" id="home">
   <div class="slide active"></div>
   <div class="slide"></div>
   <div class="slide"></div>
@@ -50,7 +99,7 @@
   </div>
 </header>
 
-<section class="video-section">
+<section class="video-section" id="about">
   <div class="about">
     <h2>Welcome to Berkshire</h2>
     <p>We help children and adults look after their teeth in a calm, clean and friendly clinic. We explain your options and costs before any treatment starts.</p>
@@ -75,6 +124,56 @@
   <p>Tell us about your health and any medicines you take. The dentist examines your teeth and gums, then agrees a plan with you.</p>
 </section>
 
+<section class="info tint">
+  <h2>Why choose us</h2>
+  <ul>
+    <li><h3>Clear explanations</h3><p>We talk you through each step before we begin.</p></li>
+    <li><h3>Comfort first</h3><p>Tell us if you feel nervous, and we will go at your pace.</p></li>
+    <li><h3>Family friendly</h3><p>Children and adults are welcome.</p></li>
+  </ul>
+</section>
+
+<section class="info">
+  <h2>Common questions</h2>
+  <details><summary>How often should I have a check-up?</summary><p>Your dentist will advise, based on the health of your teeth and gums.</p></details>
+  <details><summary>What should I bring to my first visit?</summary><p>A list of your medicines and any health conditions.</p></details>
+  <details><summary>What if I have severe pain or swelling?</summary><p>Call the clinic rather than using the online form. For facial swelling with trouble breathing or swallowing, go to a hospital emergency department at once.</p></details>
+</section>
+
+<section class="info">
+  <h2>Your visit, step by step</h2>
+  <ol class="steps">
+    <li><h3>Book</h3><p>Send a request online or call us.</p></li>
+    <li><h3>Meet your dentist</h3><p>Share your concerns and health history.</p></li>
+    <li><h3>Examination</h3><p>We check your teeth and gums.</p></li>
+    <li><h3>Your plan</h3><p>We discuss options and costs before treatment.</p></li>
+  </ol>
+</section>
+
+<section class="info tint">
+  <h2>Caring for your smile at home</h2>
+  <ul>
+    <li><h3>Brush twice a day</h3><p>Use fluoride toothpaste and brush for two minutes.</p></li>
+    <li><h3>Clean between teeth</h3><p>Use floss or interdental brushes daily.</p></li>
+    <li><h3>Watch the sugar</h3><p>Keep sugary snacks and drinks for occasional treats.</p></li>
+    <li><h3>Change your brush</h3><p>Replace it about every three months, or sooner if worn.</p></li>
+  </ul>
+</section>
+
+<section class="info">
+  <h2>Inside our clinic</h2>
+  <div class="gallery">
+    <img src="images/photo1.jpg" alt="Clinic photo 1" loading="lazy">
+    <img src="images/photo2.jpg" alt="Clinic photo 2" loading="lazy">
+    <img src="images/photo3.jpg" alt="Clinic photo 3" loading="lazy">
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready for a healthier smile?</h2>
+  <a class="button" href="book1.html">Book an appointment</a>
+</section>
+
 <footer id="contact">
   <h2>Visit us</h2>
   <p>Phone: 0700 000 000</p>
@@ -84,13 +183,9 @@
 </footer>
 
 <script>
-  // 1. YOUR FILES. Change these names to match your photos and video.
+  // Your files
   const PHOTOS = ["images/photo1.jpg", "images/photo2.jpg", "images/photo3.jpg"];
   const VIDEO = "video/clinic-video.mp4";
-
-  // 2. Leave empty if the files sit next to index.html.
-  //    For Supabase Storage (public bucket), use:
-  //    "https://YOUR-PROJECT-ID.supabase.co/storage/v1/object/public/YOUR-BUCKET/"
   const BASE_URL = "";
 
   // Slideshow: changes every 5 seconds
@@ -103,7 +198,7 @@
     slides[current].classList.add("active");
   }, 5000);
 
-  // Video: plays when half of it is on screen, pauses when you scroll away
+  // Video: plays on screen, pauses off screen
   const video = document.getElementById("clinicVideo");
   video.src = BASE_URL + VIDEO;
   new IntersectionObserver(([entry]) => {
@@ -111,19 +206,10 @@
     else video.pause();
   }, { threshold: 0.5 }).observe(video);
 </script>
-<!-- Christmas decorations -->
-<style>
-  .xmas-banner { background:#9b1c24; color:#fff; text-align:center; font-weight:700; padding:.6rem 1rem; }
-  .ornaments { position:absolute; top:0; left:0; right:0; z-index:2; pointer-events:none; }
-  .ornaments i { position:absolute; top:0; width:1px; background:#d9b56d; transform-origin:top; animation:sway 4s ease-in-out infinite alternate; }
-  .ornaments i::after { content:""; position:absolute; top:100%; left:-11px; width:23px; height:23px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff6d8, #d9b56d 45%, #8a6a2c); box-shadow:0 4px 14px rgba(0,0,0,.35); }
-  .flake { position:fixed; top:-20px; z-index:5; color:#fff; text-shadow:0 0 4px #5b8fa8; pointer-events:none; animation:fall linear infinite; }
-  @keyframes sway { from { transform:rotate(-3deg); } to { transform:rotate(3deg); } }
-  @keyframes fall { to { transform:translateY(105vh) rotate(360deg); } }
-  @media (prefers-reduced-motion:reduce) { .ornaments i { animation:none; } .flake { display:none; } }
-</style>
+
 <script>
-  const CHRISTMAS = true; // change to false to remove the decorations
+  // Christmas decorations
+  const CHRISTMAS = true; // change to false to remove them
   if (CHRISTMAS) {
     const hero = document.querySelector(".hero");
     hero.insertAdjacentHTML("beforebegin", '<div class="xmas-banner">🎄 Merry Christmas and a Happy New Year from all of us! 🎁</div>');
@@ -142,9 +228,125 @@
     }
   }
 </script>
-<!-- Christmas decorations -->
 
-      
+<script>
+  // Content appears as you scroll to it
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("show"); seen.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll(".about, .info h2, .info li, .info > p, details, .gallery img, .cta h2, .cta .button").forEach((el, i) => {
+    el.classList.add("reveal");
+    el.style.transitionDelay = `${(i % 3) * .12}s`;
+    seen.observe(el);
+  });
+</script>
+
+<script>
+  // Water ripple on the slideshow
+  (() => {
+    const hero = document.querySelector(".hero");
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl");
+    if (!gl || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s";
+    hero.insertBefore(canvas, hero.querySelector(".hero-text"));
+
+    const shader = (type, code) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, code);
+      gl.compileShader(s);
+      return s;
+    };
+    const program = gl.createProgram();
+    gl.attachShader(program, shader(gl.VERTEX_SHADER,
+      "attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }"));
+    gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `
+      precision mediump float;
+      uniform sampler2D img; uniform vec2 size, cover; uniform vec3 drops[16];
+      void main(){
+        vec2 px = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
+        vec2 push = vec2(0.); float shine = 0.;
+        for (int i = 0; i < 16; i++) {
+          float age = drops[i].z;
+          vec2 d = px - drops[i].xy;
+          float len = length(d) + 0.001;
+          float ring = len - age * 220.;
+          float wave = sin(ring * 0.09) * exp(-ring * ring / 2500.) * max(0., 1. - age / 1.8);
+          push += d / len * wave * 4.;
+          shine += wave * 0.02;
+        }
+        vec2 uv = ((px + push) / size - 0.5) * cover + 0.5;
+        gl_FragColor = texture2D(img, uv) + shine;
+      }`));
+    gl.linkProgram(program);
+    gl.useProgram(program);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    const p = gl.getAttribLocation(program, "p");
+    gl.enableVertexAttribArray(p);
+    gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+
+    const images = PHOTOS.map(name => {
+      const im = new Image();
+      im.crossOrigin = "anonymous";
+      im.src = BASE_URL + name;
+      return im;
+    });
+
+    let drops = [], shown = null, running = false, last = 0;
+    const draw = () => {
+      const now = performance.now() / 1000;
+      drops = drops.filter(d => now - d.t < 1.8);
+      const im = images[current];
+      if (!drops.length || !im.naturalWidth) {
+        canvas.style.opacity = 0;
+        running = false;
+        return;
+      }
+      const w = hero.clientWidth, h = hero.clientHeight;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w; canvas.height = h;
+        gl.viewport(0, 0, w, h);
+      }
+      if (shown !== im) {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+        shown = im;
+      }
+      const scale = Math.max(w / im.naturalWidth, h / im.naturalHeight);
+      const data = new Float32Array(48).fill(9);
+      drops.forEach((d, i) => data.set([d.x, d.y, now - d.t], i * 3));
+      const u = n => gl.getUniformLocation(program, n);
+      gl.uniform2f(u("size"), w, h);
+      gl.uniform2f(u("cover"), w / (im.naturalWidth * scale), h / (im.naturalHeight * scale));
+      gl.uniform3fv(u("drops"), data);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      canvas.style.opacity = 1;
+      requestAnimationFrame(draw);
+    };
+
+    hero.addEventListener("pointermove", e => {
+      const t = performance.now() / 1000;
+      if (t - last < 0.1) return;
+      last = t;
+      const box = hero.getBoundingClientRect();
+      drops.push({ x: e.clientX - box.left, y: e.clientY - box.top, t });
+      if (drops.length > 16) drops.shift();
+      if (!running) { running = true; requestAnimationFrame(draw); }
+    });
+  })();
+</script>
+
+<script>
+  // Gold bar showing how far you have scrolled
+  addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    document.querySelector(".progress").style.transform = `scaleX(${max ? scrollY / max : 0})`;
+  }, { passive: true });
 </script>
 </body>
 </html>
