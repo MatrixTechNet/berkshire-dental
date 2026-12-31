@@ -3,42 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Book an appointment | Berkershire Dental Clinic</title>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Book an appointment | Berkshire Dental Clinic</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: Figtree, Arial, sans-serif; color: #12343b; background: #e6f4f1; line-height: 1.6; }
+    body { font-family: Figtree, Arial, sans-serif; color: #12343b; background: #f7f5f0; line-height: 1.6; }
+    h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; }
     .page { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
-    .side { display: flex; flex-direction: column; justify-content: flex-end; padding: 8%; color: #fff; background: linear-gradient(rgba(8,38,43,.35), rgba(8,38,43,.85)), url("images/photo2.jpg") center / cover, #12343b; }
-    .side h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.15; }
+
+    /* Photo panel */
+    .side { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 8%; color: #fff; background: #12343b; }
+    .side > i { position: absolute; inset: 0; background: center / cover; opacity: 0; transition: opacity 1.2s, transform 7s ease-out; }
+    .side > i.on { opacity: 1; transform: scale(1.08); }
+    .side::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(8,38,43,.05) 35%, rgba(8,38,43,.9)); }
+    .side > div { position: relative; z-index: 1; }
+    .side h2 { font-size: clamp(2.4rem, 4.5vw, 3.8rem); line-height: 1.15; }
+    .side h2::after { content: ""; display: block; width: 70px; height: 2px; margin-top: 1rem; background: #d9b56d; }
     .side p { margin-top: 1rem; font-size: 1.1rem; }
-    main { align-self: center; justify-self: center; width: 100%; max-width: 500px; padding: 2.5rem 1.5rem; }
-    h1 { font-size: 2rem; margin: 1.2rem 0 .5rem; }
-    a { color: #0f7c78; font-weight: 600; text-decoration: none; }
-    label { display: block; font-weight: 600; margin-top: 1rem; }
-    input, textarea, select { width: 100%; font: inherit; color: inherit; background: #fff; padding: .75rem .9rem; margin-top: .3rem; border: 1px solid #c5dcd8; border-radius: 6px; }
+
+    /* Right side */
+    main { align-self: center; justify-self: center; width: 100%; max-width: 600px; padding: 2.5rem 1.5rem; }
+    h1 { font-size: 2.8rem; margin: 1.2rem 0 .5rem; }
+    .back { display: inline-block; padding: .55rem 1.3rem; border: 1px solid #b8954f; border-radius: 40px; color: #12343b; font-weight: 600; letter-spacing: .03em; text-decoration: none; transition: background .3s, color .3s; }
+    .back:hover { background: #12343b; color: #fff; }
+
+    /* Form */
+    form { background: #fff; padding: 1.5rem 1.8rem 1.8rem; border: 1px solid #eadfc6; border-radius: 16px; box-shadow: 0 18px 45px rgba(18,52,59,.10); }
+    label { display: block; font-weight: 600; font-size: .95rem; letter-spacing: .02em; margin-top: 1rem; }
+    input, textarea, select { width: 100%; font: inherit; color: inherit; background: #fbfaf7; padding: .75rem .9rem; margin-top: .3rem; border: 1px solid #ded8ca; border-radius: 6px; }
     input:focus, textarea:focus, select:focus { outline: 2px solid #0f7c78; border-color: transparent; }
     button { width: 100%; margin-top: 1.5rem; padding: .95rem; border: 0; border-radius: 6px; background: #12343b; color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .2s; }
     button:hover { background: #0f7c78; }
     button:disabled { opacity: .6; }
+    #send { letter-spacing: .08em; text-transform: uppercase; font-size: .9rem; border: 1px solid #d9b56d; }
     small { display: block; margin-top: .8rem; }
     #message { margin-top: 1rem; font-weight: 600; }
+    .bar { height: 6px; background: #cfe3df; border-radius: 6px; margin: 1rem 0; }
+    .bar span { display: block; height: 100%; width: 0; background: #b8954f; border-radius: 6px; transition: width .3s; }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+    .chips button { width: auto; margin: 0; padding: .35rem .8rem; border-radius: 20px; background: #fff; color: #12343b; border: 1px solid #b8954f; font-size: .9rem; }
+    .chips button:hover { background: #0f7c78; color: #fff; }
+
+    /* Extra details */
+    .extra { margin-top: 2rem; }
+    .extra h3 { font-size: 1.5rem; margin: 1.5rem 0 .5rem; }
+    .extra ol { padding-left: 1.2rem; }
+    details { border-bottom: 1px solid #c5dcd8; padding: .5rem 0; }
+    summary { cursor: pointer; font-weight: 600; }
+
+    main > * { animation: rise .7s both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
     @media (max-width: 800px) {
       .page { grid-template-columns: 1fr; }
-      .side { min-height: 260px; padding: 1.5rem; }
+      .side { position: relative; height: 300px; padding: 1.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main > * { animation: none; }
+      .side > i { transition: none; transform: none !important; }
     }
   </style>
 </head>
 <body>
 <div class="page">
   <aside class="side">
-    <h2>Berkershire Dental Clinic</h2>
-    <p>Healthy teeth, confident smiles. Gentle care for the whole family.</p>
+    <i class="on" style="background-image:url('images/photo2.jpg')"></i>
+    <i style="background-image:url('images/photo3.jpg')"></i>
+    <i style="background-image:url('images/photo1.jpg')"></i>
+    <div>
+      <h2>Berkshire Dental Clinic</h2>
+      <p>Healthy teeth, confident smiles. Gentle care for the whole family.</p>
+    </div>
   </aside>
+
   <main>
-    <a href="index.html">← Back to home</a>
+    <a class="back" href="index.html">← Back to home</a>
     <h1>Book an appointment</h1>
 
+    <div class="bar"><span id="fill"></span></div>
     <form id="bookingForm">
       <label for="name">Your name</label>
       <input id="name" required maxlength="80" autocomplete="name">
@@ -62,62 +103,110 @@
       <input id="time" type="datetime-local" required>
 
       <label for="issue">What is the issue?</label>
+      <div class="chips">
+        <button type="button">Toothache</button>
+        <button type="button">Bleeding gums</button>
+        <button type="button">Broken tooth</button>
+        <button type="button">Routine check-up</button>
+      </div>
       <textarea id="issue" rows="4" required maxlength="500"></textarea>
+      <small id="count">0 / 500</small>
 
       <button type="submit" id="send">Send request</button>
       <small>We use these details only to arrange your appointment.</small>
     </form>
 
     <p id="message" role="status"></p>
+
+    <div class="extra">
+      <h3>What happens next</h3>
+      <ol>
+        <li>We receive your request.</li>
+        <li>We call you to confirm the time.</li>
+        <li>You visit and meet your dentist.</li>
+      </ol>
+      <h3>Bring with you</h3>
+      <p>A list of your medicines and any health conditions.</p>
+      <h3>Questions</h3>
+      <details><summary>Is my time confirmed once I send?</summary><p>Not yet. It is confirmed when we call you.</p></details>
+      <details><summary>What if it is urgent?</summary><p>Call the clinic. For facial swelling with trouble breathing or swallowing, go to a hospital emergency department at once.</p></details>
+      <h3>Opening hours</h3>
+      <p>Monday to Saturday, 8am to 6pm</p>
+    </div>
   </main>
 </div>
 
-  <script>
-    const form = document.getElementById("bookingForm");
-    const message = document.getElementById("message");
-    const send = document.getElementById("send");
-    const value = id => document.getElementById(id).value.trim();
+<script>
+  const form = document.getElementById("bookingForm");
+  const message = document.getElementById("message");
+  const send = document.getElementById("send");
+  const value = id => document.getElementById(id).value.trim();
 
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const time = new Date(value("time"));
-      if (time < new Date()) {
-        message.textContent = "Please choose a time in the future.";
-        return;
-      }
-      send.disabled = true;
-      message.textContent = "Sending...";
-      try {
-        const response = await fetch("/api/book", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            patient_name: value("name"),
-            phone_number: value("phone"),
-            service: value("service"),
-            preferred_date: time.toISOString(),
-            notes: value("issue")
-          })
-        });
-        const result = await response.json();
-        if (!result.success) throw new Error(result.message);
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const time = new Date(value("time"));
+    if (time < new Date()) {
+      message.textContent = "Please choose a time in the future.";
+      return;
+    }
+    send.disabled = true;
+    message.textContent = "Sending...";
+    try {
+      const response = await fetch("/api/book", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          patient_name: value("name"),
+          phone_number: value("phone"),
+          service: value("service"),
+          preferred_date: time.toISOString(),
+          notes: value("issue")
+        })
+      });
+      const result = await response.json();
+      if (!result.success) throw new Error(result.message);
 
-        const clinicNumber = "254141055284"; // clinic's WhatsApp number, no + or spaces
-const text = `New appointment request
+      const clinicNumber = "254141055284"; // WhatsApp number, no + or spaces
+      const text = `New appointment request
 Name: ${value("name")}
 Phone: ${value("phone")}
 Service: ${value("service")}
 Time: ${time.toLocaleString()}
 Issue: ${value("issue")}`;
-window.location.href = `https://wa.me/${clinicNumber}?text=${encodeURIComponent(text)}`;
-        form.reset();
-        message.textContent = "Request received. We will call you to confirm.";
-      } catch (err) {
-        console.error(err);
-        message.textContent = "Sorry, that did not send. Please call us instead.";
-      }
-      send.disabled = false;
-    });
-  </script>
+      window.location.href = `https://wa.me/${clinicNumber}?text=${encodeURIComponent(text)}`;
+
+      form.reset();
+      message.textContent = "Request received. We will call you to confirm.";
+    } catch (err) {
+      console.error(err);
+      message.textContent = "Sorry, that did not send. Please call us instead.";
+    }
+    send.disabled = false;
+  });
+
+  // Photos change every 5 seconds
+  const pics = document.querySelectorAll(".side > i");
+  let n = 0;
+  setInterval(() => {
+    pics[n].classList.remove("on");
+    n = (n + 1) % pics.length;
+    pics[n].classList.add("on");
+  }, 5000);
+
+  // Progress bar, character count and quick-pick buttons
+  const fields = [...form.querySelectorAll("input, select, textarea")];
+  const update = () => {
+    const done = fields.filter(f => f.value.trim()).length;
+    document.getElementById("fill").style.width = (done / fields.length * 100) + "%";
+    document.getElementById("count").textContent = document.getElementById("issue").value.length + " / 500";
+  };
+  form.addEventListener("input", update);
+  form.addEventListener("reset", () => setTimeout(update));
+  document.querySelectorAll(".chips button").forEach(chip => chip.addEventListener("click", () => {
+    const box = document.getElementById("issue");
+    box.value = (box.value ? box.value + ", " : "") + chip.textContent;
+    update();
+  }));
+</script>
 </body>
 </html>
